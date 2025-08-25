@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="prose max-w-none">
+  <h1 class="text-3xl font-bold mb-3">{{ specialist.name }}</h1>
+  <div class="text-sm text-gray-500 mb-4">Опыт: {{ specialist.experience_years }} лет</div>
+  <div>{{ specialist.bio|linebreaks }}</div>
+</article>
+{% endblock %}

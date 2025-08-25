@@ -1,0 +1,356 @@
+{% extends "base.html" %}
+{% load static %}
+
+<!-- Синий фон во всю ширину -->
+{% block hero %}
+<section class="relative overflow-hidden bg-[#4F72FF] text-white">
+  <div class="max-w-5xl mx-auto px-4 py-16 md:py-24 grid md:grid-cols-2 gap-10 items-center">
+    <!-- Лево: текст -->
+    <div>
+      <h1 class="text-4xl md:text-6xl font-extrabold leading-tight mb-4">
+        Логопедия в Logopoint
+      </h1>
+      <p class="text-2xl md:text-3xl font-semibold leading-snug mb-6">
+        уверенная и правильная речь<br>вашего ребёнка!
+      </p>
+
+      <!-- бейджи -->
+      <div class="flex flex-wrap gap-3 mb-8">
+        <span class="px-4 py-1 rounded-full border border-white/70 text-white/95 text-sm">#с 4 лет</span>
+        <span class="px-4 py-1 rounded-full border border-white/70 text-white/95 text-sm">#офлайн</span>
+      </div>
+
+      <p class="text-white/90 max-w-xl mb-10">
+        Поставим самые сложные звуки, избавимся от дефектов и сделаем выразительными дикцию и речь.
+      </p>
+
+      <!-- большая CTA-кнопка -->
+      <a href="/booking/"
+         class="inline-block px-8 md:px-12 py-4 md:py-5 rounded-full bg-orange-400 text-black font-semibold shadow-lg border border-black/20 hover:bg-orange-500 transition">
+        Записаться на бесплатную диагностику
+      </a>
+    </div>
+
+    <!-- Право: иллюстрация -->
+    <div class="relative">
+      <img src="{% static 'img/general.svg' %}"
+           alt="Логопед и ребёнок"
+           class="w-full max-w-xl mx-auto md:translate-x-20 drop-shadow-xl  ">
+      <!-- декоративные кружки -->
+    </div>
+  </div>
+
+  <!-- диагональный «срез» снизу -->
+  <div class="pointer-events-none absolute left-0 right-0 -bottom-8 h-16 bg-white rotate-[-2deg] origin-bottom"></div>
+</section>
+{% endblock %}
+
+{% block content %}
+<section class="mt-12">
+  <h2 class="text-2xl md:text-3xl font-bold mb-6">Услуги</h2>
+
+  <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+    {# --- Карточки услуг из БД --- #}
+    {% for s in services|slice:":3" %}
+    <article class="group bg-white rounded-3xl shadow-md hover:shadow-lg transition overflow-hidden">
+      <!-- Верх: изображение с бейджем -->
+      <div class="relative p-4 pb-0">
+        <div class="aspect-[1/1] w-full overflow-hidden rounded-2xl ring-1 ring-black/5">
+          {% if s.image %}
+            <img src="{{ s.image.url }}" alt="{{ s.title }}"
+                 class="w-full h-full object-cover transition duration-500 group-hover:scale-[1.03]">
+          {% else %}
+            <img src="{% static 'img/postanovka.svg' %}" alt="{{ s.title }}"
+                 class="w-full h-full object-cover opacity-90">
+          {% endif %}
+        </div>
+
+        <span class="absolute left-6 -bottom-3 px-3 py-1 rounded-full text-[13px] font-medium
+                     bg-white text-slate-700 border border-slate-300 shadow-sm">
+          {{ s.age_badge|default:"от 5 лет" }}
+        </span>
+      </div>
+
+      <!-- Низ: текст и кнопка -->
+      <div class="p-6 pt-8">
+        <h3 class="text-lg font-extrabold text-slate-800 mb-2 leading-snug">
+          {{ s.title }}
+        </h3>
+        <p class="text-slate-600 text-[15px] leading-6 mb-5">
+          {{ s.description|truncatechars:120 }}
+        </p>
+
+        <div class="flex items-center justify-between">
+          {% if s.price %}
+            <span class="inline-flex items-center px-3 py-1 rounded-full text-[13px] bg-slate-100 text-slate-700">
+              {{ s.price }} BYN
+            </span>
+          {% else %}
+            <span></span>
+          {% endif %}
+
+          <a href="{% url 'service_detail' s.pk %}"
+             class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#2F57A1] text-[#2F57A1]
+                    hover:bg-[#2F57A1] hover:text-white transition font-semibold">
+            Подробнее
+          </a>
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+
+    {# --- Карточка "Все направления" --- #}
+    <a href="/services/"
+       class="bg-[#E9F2FF] rounded-3xl shadow-md hover:shadow-lg transition p-6 flex flex-col justify-center">
+      <div class="text-[#2F57A1] text-2xl font-extrabold mb-4">Все направления</div>
+      <div class="mt-auto">
+        <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-white text-[#2F57A1]
+                     ring-1 ring-black/5 text-2xl">→</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<section class="mt-16">
+    <h2 class="text-2xl font-bold mb-6">Почему мы</h2>
+    <div class="grid gap-6 md:grid-cols-2">
+      <article class="rounded-[28px] bg-[#EDE2FF] p-8 shadow-sm">
+          <img src="{% static 'img/BOOK.svg' %}" alt="опыт" class="w-32 h-32 mx-auto">
+          <h3 class="text-center text-2xl md:text-3xl font-extrabold text-[#7B74F1] mb-6">Опытные специалисты</h3>
+          <p class="text-center text-lg leading-relaxed text-gray-900 mb-8">
+              Описание: более 10 лет практики и сотни довольных клиентов
+          </p>
+      </article>
+
+      <article class="rounded-[28px] bg-[#EDE2FF] p-8 shadow-sm">
+          <img src="{% static 'img/rocket.svg' %}" alt="опыт" class="w-32 h-32 mx-auto">
+          <h3 class="text-center text-2xl md:text-3xl font-extrabold text-[#7B74F1] mb-6">Игровой формат занятий</h3>
+          <p class="text-center text-lg leading-relaxed text-gray-900 mb-8">
+              ребёнку интересно, а результат заметен
+          </p>
+      </article>
+
+      <article class="rounded-[28px] bg-[#EDE2FF] p-8 shadow-sm">
+          <img src="{% static 'img/Clip path group.svg' %}" alt="опыт" class="w-32 h-32 mx-auto">
+          <h3 class="text-center text-2xl md:text-3xl font-extrabold text-[#7B74F1] mb-6">Уютная атмосфера</h3>
+          <p class="text-center text-lg leading-relaxed text-gray-900 mb-8">
+              комфортный кабинет и дружелюбная обстановка
+          </p>
+      </article>
+
+      <article class="rounded-[28px] bg-[#EDE2FF] p-8 shadow-sm">
+          <img src="{% static 'img/tree.svg' %}" alt="опыт" class="w-32 h-32 mx-auto">
+          <h3 class="text-center text-2xl md:text-3xl font-extrabold text-[#7B74F1] mb-6">Гарантированный прогресс</h3>
+          <p class="text-center text-lg leading-relaxed text-gray-900 mb-8">
+              системная работа с чётким планом занятий
+          </p>
+      </article>
+    </div>
+</section>
+{% comment %} Наши преподаватели — горизонтальная лента {% endcomment %}
+<section class="mt-16">
+  <h2 class="text-2xl md:text-3xl font-bold mb-4">Учись у лучших</h2>
+  <p class="text-gray-600 mb-6">
+    Мы рядом с учениками и объясняем простым языком. Наши преподаватели — практики со знанием дела.
+  </p>
+
+  <div class="relative">
+    {# Кнопки навигации #}
+    <button id="teachPrev"
+            class="hidden md:flex absolute -left-3 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-indigo-500 text-white shadow
+                   items-center justify-center hover:bg-indigo-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600">
+      ‹
+    </button>
+    <button id="teachNext"
+            class="hidden md:flex absolute -right-3 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-indigo-500 text-white shadow
+                   items-center justify-center hover:bg-indigo-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600">
+      ›
+    </button>
+
+    {# Трек — горизонтальная лента #}
+    <div id="teachersTrack"
+         class="flex gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-4 no-scrollbar">
+      {# Карточки из БД. Если модели нет — см. блок 3 ниже #}
+      {% for t in specialists %}
+        <article class="teacher-card flex-none w-[680px] md:w-[760px] bg-[#AFEEEE] text-white/95 rounded-[28px] p-6 md:p-8 shadow
+                        snap-start">
+          <div class="grid grid-cols-[96px_1fr] md:grid-cols-[120px_1fr] gap-5 md:gap-7 items-start">
+            <div class="w-24 h-24 md:w-28 md:h-28 rounded-2xl overflow-hidden ring-1 ring-white/10">
+              {% if t.photo %}
+                <img src="{{ t.photo.url }}" alt="{{ t.name }}" class="w-full h-full object-cover">
+              {% else %}
+                <img src="{% static 'img/teacher_placeholder.jpg' %}" alt="{{ t.name }}" class="w-full h-full object-cover">
+              {% endif %}
+            </div>
+            <div>
+              <h3 class="text-2xl md:text-3xl font-extrabold leading-tight text-black">{{ t.name }}</h3>
+              {% if t.role %}
+                <div class="text-indigo-300 font-medium mt-1">{{ t.role }}</div>
+              {% endif %}
+              {% if t.bio %}
+                <p class="mt-4 text-black/80 leading-relaxed">
+                  {{ t.bio }}
+                </p>
+              {% endif %}
+              {% if t.id %}
+                <a href="{% url 'specialist_detail' t.id %}"
+                   class="inline-flex items-center gap-2 mt-5 px-4 py-2 rounded-full border border-black/20 text-black/90
+                          hover:bg-white/10 transition text-sm font-semibold">
+                  Подробнее
+                </a>
+              {% endif %}
+            </div>
+          </div>
+        </article>
+      {% empty %}
+        {# Пара статических карточек на случай пустой БД #}
+        <article class="teacher-card flex-none w-[680px] md:w-[760px] bg-[#1E1F25] text-white/95 rounded-[28px] p-6 md:p-8 shadow snap-start">
+          <div class="grid grid-cols-[96px_1fr] md:grid-cols-[120px_1fr] gap-5 md:gap-7 items-start">
+            <div class="w-24 h-24 md:w-28 md:h-28 rounded-2xl overflow-hidden ring-1 ring-white/10">
+              <img src="{% static 'img/teacher_placeholder.jpg' %}" alt="" class="w-full h-full object-cover">
+            </div>
+            <div>
+              <h3 class="text-2xl md:text-3xl font-extrabold leading-tight">Татьяна Иванова</h3>
+              <div class="text-indigo-300 font-medium mt-1">Логопед‑дефектолог, 10+ лет</div>
+              <p class="mt-4 text-white/80 leading-relaxed">
+                Специализируется на постановке и автоматизации звуков, запуске речи, коррекции заикания у детей.
+              </p>
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# скрываем системный скролл #}
+<style>
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+</style>
+
+<script>
+  (function () {
+    const track = document.getElementById('teachersTrack');
+    const prev  = document.getElementById('teachPrev');
+    const next  = document.getElementById('teachNext');
+
+    if (!track) return;
+
+    const gap = 24; // px — должен совпадать с gap-6 (~24px)
+    const getCardWidth = () => {
+      const card = track.querySelector('.teacher-card');
+      return card ? card.getBoundingClientRect().width + gap : 400;
+    };
+
+    function scrollByStep(dir) {
+      track.scrollBy({ left: dir * getCardWidth(), behavior: 'smooth' });
+    }
+
+    prev && prev.addEventListener('click', () => scrollByStep(-1));
+    next && next.addEventListener('click', () => scrollByStep(+1));
+  })();
+</script>
+
+
+<!-- Отзывы (4 заготовленные карточки) -->
+<section class="mt-16">
+  <h2 class="text-2xl font-bold mb-6">Отзывы клиентов</h2>
+
+  <div class="grid gap-6 md:grid-cols-2">
+    <!-- Карточка 1 -->
+    <article class="rounded-[28px] bg-[#FFF9E9] p-8 shadow-sm">
+      <h3 class="text-2xl md:text-3xl font-extrabold text-[#7B74F1] mb-6">Вероника Смирнова</h3>
+      <p class="text-lg leading-relaxed text-gray-900 mb-8">
+        Уже месяц ходим к логопеду Татьяне, сыну понравилось с первых занятий. А самое главное — комплекс
+        из нескольких занятий уже даёт видимый прогресс в развитии ребёнка. Останавливаться не собираемся,
+        с удовольствием продолжим ходить к вам!
+      </p>
+    </article>
+
+    <!-- Карточка 2 -->
+    <article class="rounded-[28px] bg-[#FFF9E9] p-8 shadow-sm">
+      <h3 class="text-2xl md:text-3xl font-extrabold text-[#7B74F1] mb-6">Мария Богушевич</h3>
+      <p class="text-lg leading-relaxed text-gray-900 mb-8">
+        Сходили на пробное занятие, чтобы понять в чём дело. Поняли, что сами не справимся и решили довериться
+        специалисту для решения проблемы. Сыну нравится игровой формат занятий.
+      </p>
+    </article>
+
+    <!-- Карточка 3 -->
+    <article class="rounded-[28px] bg-[#FFF9E9] p-8 shadow-sm">
+      <h3 class="text-2xl md:text-3xl font-extrabold text-[#7B74F1] mb-6">Ольга К.</h3>
+      <p class="text-lg leading-relaxed text-gray-900 mb-8">
+        Спасибо за внимательное отношение и чёткий план занятий. Уже через пару недель заметили первые успехи —
+        звуки стали чище, ребёнок стал увереннее говорить.
+      </p>
+    </article>
+
+    <!-- Карточка 4 -->
+    <article class="rounded-[28px] bg-[#FFF9E9] p-8 shadow-sm">
+      <h3 class="text-2xl md:text-3xl font-extrabold text-[#7B74F1] mb-6">Сергей Н.</h3>
+      <p class="text-lg leading-relaxed text-gray-900 mb-8">
+        Профессиональный подход и комфортная атмосфера. Отдельно понравилось, что объясняют всё простым языком
+        и дают задания для дома — это помогает закреплять результат.
+      </p>
+    </article>
+  </div>
+</section>
+
+<section class="mt-16">
+  <h2 class="text-2xl md:text-3xl font-bold mb-6">FAQ</h2>
+
+  <div class="space-y-4">
+    <div class="bg-white rounded-2xl shadow p-5">
+      <button onclick="toggleFaq(this)" class="w-full flex justify-between items-center font-semibold text-left">
+        <span>С какого возраста лучше приводить ребёнка к логопеду?</span>
+        <span class="text-xl">+</span>
+      </button>
+      <div class="faq-answer hidden mt-3 text-gray-600">
+        Обычно уже с 3–4 лет логопед может выявить и скорректировать первые нарушения речи.
+      </div>
+    </div>
+
+    <div class="bg-white rounded-2xl shadow p-5">
+      <button onclick="toggleFaq(this)" class="w-full flex justify-between items-center font-semibold text-left">
+        <span>Где посмотреть расписание?</span>
+        <span class="text-xl">+</span>
+      </button>
+      <div class="faq-answer hidden mt-3 text-gray-600">
+        После того как вы оставите заявку, мы свяжемся с вами и предложим доступные слоты.
+      </div>
+    </div>
+
+    <div class="bg-white rounded-2xl shadow p-5">
+      <button onclick="toggleFaq(this)" class="w-full flex justify-between items-center font-semibold text-left">
+        <span>Как проходят занятия?</span>
+        <span class="text-xl">+</span>
+      </button>
+      <div class="faq-answer hidden mt-3 text-gray-600">
+        В игровой форме: карточки, картинки, упражнения на дыхание и артикуляцию — чтобы ребёнку было интересно.
+      </div>
+    </div>
+
+    <div class="bg-white rounded-2xl shadow p-5">
+      <button onclick="toggleFaq(this)" class="w-full flex justify-between items-center font-semibold text-left">
+        <span>С чего начать?</span>
+        <span class="text-xl">+</span>
+      </button>
+      <div class="faq-answer hidden mt-3 text-gray-600">
+        Начните с бесплатной диагностики: оценим речь и составим индивидуальный план.
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+function toggleFaq(btn) {
+  const card = btn.parentElement;
+  const answer = card.querySelector('.faq-answer');
+  const icon = btn.querySelector('span:last-child');
+  answer.classList.toggle('hidden');
+  icon.textContent = answer.classList.contains('hidden') ? '+' : '−';
+}
+</script>
+
+{% endblock %}

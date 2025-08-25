@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<section class="mt-12">
+  <h2 class="text-2xl md:text-3xl font-bold mb-6">Услуги</h2>
+
+  {# Колонки автоматом подстраиваются: от 260px до равномерного распределения, максимум ~4 в ряд #}
+  <div class="grid gap-8 [grid-template-columns:repeat(auto-fit,minmax(260px,1fr))]">
+    {% for s in services %}
+      <article class="group bg-white rounded-3xl shadow-md hover:shadow-lg transition overflow-hidden">
+        <div class="relative p-4 pb-0">
+          <div class="aspect-[1/1] w-full overflow-hidden rounded-2xl ring-1 ring-black/5">
+            {% if s.image %}
+              <img src="{{ s.image.url }}" alt="{{ s.title }}"
+                   loading="lazy"
+                   class="w-full h-full object-cover transition duration-500 group-hover:scale-[1.03]">
+            {% else %}
+              <img src="{% static 'img/postanovka.svg' %}" alt="{{ s.title }}"
+                   loading="lazy"
+                   class="w-full h-full object-cover opacity-90">
+            {% endif %}
+          </div>
+          <span class="absolute left-6 -bottom-3 px-3 py-1 rounded-full text-[13px] font-medium
+                       bg-white text-slate-700 border border-slate-300 shadow-sm">
+            {{ s.age_badge|default:"от 5 лет" }}
+          </span>
+        </div>
+
+        <div class="p-6 pt-8">
+          <h3 class="text-lg font-extrabold text-slate-800 mb-2 leading-snug">
+            {{ s.title }}
+          </h3>
+          <p class="text-slate-600 text-[15px] leading-6 mb-5">
+            {{ s.description|truncatechars:120 }}
+          </p>
+
+          <div class="flex items-center justify-between">
+            {% if s.price %}
+              <span class="inline-flex items-center px-3 py-1 rounded-full text-[13px] bg-slate-100 text-slate-700">
+                {{ s.price }} BYN
+              </span>
+            {% else %}
+              <span></span>
+            {% endif %}
+            <a href="{% url 'service_detail' s.pk %}"
+               class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#2F57A1] text-[#2F57A1]
+                      hover:bg-[#2F57A1] hover:text-white transition font-semibold">
+              Подробнее
+            </a>
+          </div>
+        </div>
+      </article>
+    {% empty %}
+      <div class="col-span-full text-gray-500">Пока нет услуг.</div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

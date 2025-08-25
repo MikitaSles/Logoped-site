@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="prose max-w-none">
+  <h1 class="text-3xl font-bold mb-3">{{ service.title }}</h1>
+  <div class="text-sm text-gray-500 mb-4">
+    {% if service.duration_minutes %}Длительность: {{ service.duration_minutes }} мин{% endif %}
+    {% if service.price %} • Цена: {{ service.price }} BYN{% endif %}
+  </div>
+  <div>{{ service.description|linebreaks }}</div>
+  <a href="/booking/" class="inline-block mt-6 px-5 py-3 rounded-xl bg-blue-600 text-white">Записаться</a>
+</article>
+{% endblock %}
